@@ -3,36 +3,43 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#10141b" />
+    <meta name="theme-color" content="#0a1216" />
     <title>Labba Hisab Kitab — Money Manager</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
         color-scheme: dark;
-        --bg: #0d1118;
-        --panel: #171e29;
-        --panel2: #202a38;
-        --line: #2b3748;
-        --text: #edf2f8;
-        --muted: #9aa8ba;
-        --green: #55d6a0;
-        --red: #ff8585;
-        --blue: #82b5ff;
-        --amber: #f2c66d;
-        --shadow: 0 12px 35px #0003;
+        --bg: #0a1216;
+        --panel: #13232b;
+        --p2: #1a2f39;
+        --line: #25404c;
+        --text: #e9f3f1;
+        --muted: #8fa9ad;
+        --green: #4fe0a5;
+        --red: #ff7f7a;
+        --blue: #78b8ff;
+        --amber: #ffc15e;
+        --hero: linear-gradient(135deg, #0e4a43, #14303f 55%, #2b2850);
+        --sh: 0 10px 30px #0004;
+        --hd: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
       }
       :root.light {
         color-scheme: light;
-        --bg: #f3f6fa;
+        --bg: #f1f6f4;
         --panel: #fff;
-        --panel2: #f0f4f8;
-        --line: #dce4ed;
-        --text: #182230;
-        --muted: #687789;
-        --green: #13885c;
-        --red: #d64d4d;
-        --blue: #286dc4;
-        --amber: #a87510;
-        --shadow: 0 10px 30px #1a2b4010;
+        --p2: #eaf2ef;
+        --line: #d6e3df;
+        --text: #13262b;
+        --muted: #5f777b;
+        --green: #0f8a5f;
+        --red: #cf4540;
+        --blue: #2467b8;
+        --amber: #a56a00;
+        --hero: linear-gradient(135deg, #d6f2e6, #dce9f8 60%, #e6e2f7);
+        --sh: 0 8px 24px #1a2b4012;
       }
       * {
         box-sizing: border-box;
@@ -42,7 +49,7 @@
         background: var(--bg);
         color: var(--text);
         font:
-          14px/1.5 Inter,
+          14px/1.55 "Hind Siliguri",
           system-ui,
           sans-serif;
       }
@@ -55,196 +62,32 @@
       button {
         cursor: pointer;
         border: 1px solid var(--line);
-        border-radius: 9px;
-        background: var(--panel2);
+        border-radius: 10px;
+        background: var(--p2);
         color: var(--text);
-        padding: 9px 12px;
+        padding: 8px 13px;
+        transition: 0.15s;
       }
       button:hover {
-        filter: brightness(1.1);
+        border-color: var(--green);
       }
-      button.primary {
+      button.pri {
         background: var(--green);
         border-color: var(--green);
-        color: #062216;
-        font-weight: 750;
+        color: #052117;
+        font-weight: 700;
       }
-      button.danger {
+      button.dng {
         color: var(--red);
       }
-      button.small {
-        padding: 5px 8px;
+      button.sm {
+        padding: 4px 10px;
         font-size: 12px;
+        border-radius: 8px;
       }
-      .app {
-        max-width: 1320px;
-        margin: auto;
-        padding: 24px 18px 55px;
-      }
-      .top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 16px;
-        margin-bottom: 20px;
-      }
-      .brand {
-        display: flex;
-        gap: 11px;
-        align-items: center;
-      }
-      .logo {
-        width: 44px;
-        height: 44px;
-        border-radius: 13px;
-        background: #1d4235;
-        color: #6de0ad;
-        display: grid;
-        place-items: center;
-        font-size: 22px;
-        font-weight: 900;
-      }
-      .brand h1 {
-        font-size: 20px;
-        margin: 0;
-      }
-      .brand p {
-        margin: 2px 0 0;
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .actions,
-      .toolbar,
-      .tabs {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        align-items: center;
-      }
-      .status {
-        color: var(--green);
-        font-size: 11px;
-      }
-      .dot {
-        display: inline-block;
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--green);
-        margin-right: 5px;
-      }
-      .notice {
-        padding: 10px 13px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        color: var(--muted);
-        font-size: 12px;
-        margin-bottom: 16px;
-      }
-      .cards {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-        margin-bottom: 15px;
-      }
-      .card,
-      .panel {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        box-shadow: var(--shadow);
-      }
-      .card {
-        padding: 15px;
-      }
-      .label {
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .value {
-        font-size: 24px;
-        font-weight: 800;
-        margin-top: 5px;
-        letter-spacing: -0.5px;
-      }
-      .green {
-        color: var(--green);
-      }
-      .red {
-        color: var(--red);
-      }
-      .blue {
-        color: var(--blue);
-      }
-      .amber {
-        color: var(--amber);
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 14px;
-        margin-bottom: 14px;
-      }
-      .panel {
-        padding: 16px;
-        margin-bottom: 14px;
-        min-width: 0;
-      }
-      .panel-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 13px;
-      }
-      .panel-head h2 {
-        font-size: 16px;
-        margin: 0;
-      }
-      .muted {
-        color: var(--muted);
-      }
-      .chart-wrap {
-        height: 190px;
-      }
-      .chart-wrap canvas {
-        width: 100%;
-        height: 100%;
-      }
-      .person-list {
-        display: grid;
-        gap: 8px;
-        max-height: 260px;
-        overflow: auto;
-      }
-      .person {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        align-items: center;
-        background: var(--panel2);
-        padding: 10px;
-        border-radius: 10px;
-      }
-      .person small {
-        display: block;
-        color: var(--muted);
-      }
-      .pill {
-        font-size: 10px;
-        border-radius: 20px;
-        padding: 3px 7px;
-        background: #1d3e32;
-        color: var(--green);
-        white-space: nowrap;
-      }
-      .pill.owe {
-        background: #482b30;
-        color: var(--red);
-      }
-      .pill.warn {
-        background: #493b20;
-        color: var(--amber);
+      :focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
       }
       input,
       select,
@@ -252,225 +95,468 @@
         background: var(--bg);
         color: var(--text);
         border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 9px 11px;
+        min-width: 0;
+        width: 100%;
+      }
+      .app {
+        max-width: 1180px;
+        margin: auto;
+        padding: 20px 16px 100px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .brand {
+        display: flex;
+        gap: 11px;
+        align-items: center;
+      }
+      .logo {
+        width: 46px;
+        height: 46px;
+        border-radius: 15px 15px 15px 4px;
+        background: var(--green);
+        color: #052117;
+        display: grid;
+        place-items: center;
+        font: 800 24px var(--hd);
+      }
+      h1 {
+        font: 800 20px var(--hd);
+        margin: 0;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 12px;
+        margin: 0;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .nav {
+        display: flex;
+        gap: 6px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 5px;
+        margin-bottom: 16px;
+        width: fit-content;
+      }
+      .nav button {
+        border: 0;
+        background: none;
+        padding: 8px 16px;
+        border-radius: 10px;
+        color: var(--muted);
+      }
+      .nav button.on {
+        background: var(--green);
+        color: #052117;
+        font-weight: 700;
+      }
+      .tab {
+        display: none;
+      }
+      .tab.on {
+        display: block;
+      }
+      .hero {
+        background: var(--hero);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 22px;
+        margin-bottom: 14px;
+        box-shadow: var(--sh);
+      }
+      .big {
+        font: 800 clamp(30px, 6vw, 46px)/1.1 var(--hd);
+        margin: 4px 0 14px;
+      }
+      .split {
+        display: flex;
+        height: 10px;
         border-radius: 9px;
-        padding: 9px 10px;
+        overflow: hidden;
+        background: #0003;
+      }
+      .split i {
+        display: block;
+        transition: width 0.4s;
+      }
+      .legend {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+        font-size: 13px;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 13px 14px;
+      }
+      .lbl {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .val {
+        font: 800 21px var(--hd);
+        margin-top: 3px;
+      }
+      .g {
+        color: var(--green);
+      }
+      .r {
+        color: var(--red);
+      }
+      .b {
+        color: var(--blue);
+      }
+      .a {
+        color: var(--amber);
+      }
+      .m {
+        color: var(--muted);
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 16px;
+        margin-bottom: 14px;
+        box-shadow: var(--sh);
         min-width: 0;
       }
-      input:focus,
-      select:focus,
-      textarea:focus {
-        outline: 1px solid var(--green);
+      h2 {
+        font: 700 16px var(--hd);
+        margin: 0 0 10px;
+      }
+      .hd {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .hd h2 {
+        margin: 0;
+      }
+      .li {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .li:last-child {
+        border: 0;
+      }
+      .li > div:nth-child(2) {
+        flex: 1;
+        min-width: 0;
+      }
+      .li small {
+        display: block;
+        color: var(--muted);
+      }
+      .av {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        flex: none;
+        display: grid;
+        place-items: center;
+        font: 800 17px var(--hd);
+        color: #fff;
+        object-fit: cover;
+      }
+      .av.lg {
+        width: 72px;
+        height: 72px;
+        font-size: 28px;
+      }
+      .av.xs {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+      }
+      .chip {
+        display: inline-block;
+        font-size: 11px;
+        padding: 2px 9px;
+        border-radius: 20px;
+        background: var(--p2);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .chip.g {
+        background: #4fe0a526;
+        color: var(--green);
+      }
+      .chip.r {
+        background: #ff7f7a26;
+        color: var(--red);
+      }
+      .chip.a {
+        background: #ffc15e26;
+        color: var(--amber);
+      }
+      .bar {
+        height: 7px;
+        background: var(--p2);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: var(--green);
+        border-radius: 6px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 12px;
+      }
+      .pc {
+        cursor: pointer;
+        text-align: left;
+        display: block;
+        width: 100%;
+        padding: 14px;
+        border-radius: 16px;
+        color: var(--text);
+      }
+      .pc:hover {
+        transform: translateY(-2px);
+        border-color: var(--green);
+      }
+      .plan {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
       }
       .toolbar input {
         flex: 1;
-        min-width: 170px;
+        min-width: 160px;
       }
       .toolbar select {
-        max-width: 190px;
+        width: auto;
+        max-width: 180px;
       }
-      .table-scroll {
+      .ts {
         overflow: auto;
       }
       table {
         width: 100%;
         border-collapse: collapse;
-        min-width: 760px;
+        min-width: 720px;
       }
       th {
         text-align: left;
         color: var(--muted);
         font-size: 11px;
-        padding: 10px 8px;
+        padding: 9px 8px;
         border-bottom: 1px solid var(--line);
       }
       td {
-        padding: 10px 8px;
+        padding: 9px 8px;
         border-bottom: 1px solid var(--line);
-        font-size: 13px;
-      }
-      tr:last-child td {
-        border-bottom: 0;
       }
       .empty {
         text-align: center;
-        padding: 25px;
         color: var(--muted);
+        padding: 22px;
       }
-      .tabs {
-        margin-bottom: 12px;
+      .mb {
+        flex: 1;
+        text-align: center;
       }
-      .tab.active {
-        background: var(--green);
-        color: #062216;
-        border-color: var(--green);
-        font-weight: 700;
+      .cols {
+        height: 110px;
+        display: flex;
+        gap: 3px;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .cols i {
+        width: 40%;
+        max-width: 22px;
+        border-radius: 5px 5px 0 0;
+        min-height: 2px;
       }
       .modal {
         position: fixed;
         inset: 0;
         background: #000a;
+        backdrop-filter: blur(3px);
         display: none;
         align-items: center;
         justify-content: center;
-        padding: 14px;
-        z-index: 5;
+        padding: 12px;
+        z-index: 20;
       }
       .modal.open {
         display: flex;
       }
-      .dialog {
-        width: min(650px, 100%);
+      .dlg {
+        width: min(680px, 100%);
         max-height: 92vh;
         overflow: auto;
         background: var(--panel);
         border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 19px;
-        box-shadow: var(--shadow);
+        border-radius: 20px;
+        padding: 18px;
+        box-shadow: var(--sh);
+        animation: up 0.2s;
       }
-      .dialog-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 14px;
+      @keyframes up {
+        from {
+          transform: translateY(14px);
+          opacity: 0;
+        }
       }
-      .dialog-head h2 {
-        margin: 0;
-        font-size: 17px;
-      }
-      .form-grid {
+      .fg {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 0 12px;
       }
-      .field {
+      .f {
         margin-bottom: 11px;
       }
-      .field label {
+      .f label {
         display: block;
         color: var(--muted);
         font-size: 12px;
-        margin-bottom: 5px;
+        margin-bottom: 4px;
       }
       .full {
         grid-column: 1/-1;
       }
-      .dialog-foot {
+      .foot {
         display: flex;
         justify-content: flex-end;
         gap: 8px;
-        margin-top: 12px;
+        margin-top: 10px;
       }
-      .report-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
+      #toast {
+        position: fixed;
+        left: 50%;
+        bottom: 90px;
+        transform: translateX(-50%);
+        background: var(--green);
+        color: #052117;
+        font-weight: 700;
+        padding: 10px 18px;
+        border-radius: 30px;
+        z-index: 50;
+        display: none;
+        max-width: 90%;
       }
-      .report-item {
-        padding: 12px;
-        background: var(--panel2);
-        border-radius: 10px;
-      }
-      .report-item strong {
-        display: block;
-        font-size: 18px;
-        margin-top: 5px;
-      }
-      .overdue {
-        color: var(--red);
-      }
-      footer {
-        text-align: center;
-        color: var(--muted);
-        font-size: 11px;
-        margin-top: 20px;
-      }
-      @media (max-width: 850px) {
-        .cards {
-          grid-template-columns: repeat(2, 1fr);
+      @media (max-width: 700px) {
+        .nav {
+          position: fixed;
+          bottom: 10px;
+          left: 10px;
+          right: 10px;
+          width: auto;
+          z-index: 10;
+          box-shadow: var(--sh);
         }
-        .grid {
-          grid-template-columns: 1fr;
+        .nav button {
+          flex: 1;
+          padding: 9px 4px;
+          font-size: 12px;
         }
-        .top {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-        .actions {
-          width: 100%;
-        }
-      }
-      @media (max-width: 520px) {
-        .app {
-          padding: 16px 11px 40px;
-        }
-        .cards {
-          gap: 8px;
-        }
-        .card {
-          padding: 11px;
-        }
-        .value {
-          font-size: 20px;
-        }
-        .form-grid {
+        .two,
+        .fg {
           grid-template-columns: 1fr;
         }
         .full {
           grid-column: auto;
         }
-        .report-grid {
-          grid-template-columns: 1fr 1fr;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
         }
-        .actions button {
-          flex: 1;
-        }
+      }
+      body.pp .app,
+      body.pp .modal:not(#vwM) {
+        display: none !important;
+      }
+      body.pp #vwM {
+        position: static;
+        display: block;
+        background: none;
+      }
+      body.pp .dlg {
+        max-height: none;
+        box-shadow: none;
       }
       @media print {
         body {
-          background: white;
+          background: #fff;
           color: #111;
         }
-        .app {
-          max-width: none;
-          padding: 0;
-        }
-        .top .actions,
-        .notice,
-        .tabs,
+        .nav,
+        .top .row,
         .toolbar,
         .no-print,
         button {
           display: none !important;
         }
         .panel,
-        .card {
+        .card,
+        .dlg {
           box-shadow: none;
-          background: white;
-          border: 1px solid #ddd;
+          background: #fff;
+          border-color: #ddd;
           color: #111;
-          break-inside: avoid;
         }
-        .muted,
-        .label {
+        .hero {
+          background: #fff;
+          color: #111;
+        }
+        .m,
+        .lbl {
           color: #555;
-        }
-        table {
-          min-width: 0;
         }
         th,
         td {
           color: #111;
-          border-color: #ddd;
-        }
-        .cards {
-          grid-template-columns: repeat(4, 1fr);
-        }
-        .grid {
-          grid-template-columns: 1fr 1fr;
-        }
-        footer {
-          color: #555;
         }
       }
     </style>
@@ -482,16 +568,16 @@
           <div class="logo">৳</div>
           <div>
             <h1>Labba Hisab Kitab</h1>
-            <p>Personal lending, borrowing & money manager</p>
+            <p class="sub">
+              Lending, borrowing &amp; installments · saved on this device
+            </p>
           </div>
         </div>
-        <div class="actions">
-          <span class="status"><i class="dot"></i> Saved on this device</span
-          ><button id="themeBtn">☀ Theme</button
-          ><button id="csvBtn">Export CSV</button
-          ><button id="backupBtn">Backup JSON</button
+        <div class="row">
+          <button id="themeBtn">◐ Theme</button><button id="csvBtn">CSV</button
+          ><button id="backupBtn">Backup</button
           ><button id="importBtn">Restore</button
-          ><button class="primary" id="addBtn">＋ Add transaction</button
+          ><button class="pri" id="addBtn">＋ Transaction</button
           ><input
             id="fileInput"
             type="file"
@@ -500,628 +586,1082 @@
           />
         </div>
       </header>
-      <div class="notice">
-        Your records stay in this browser (IndexedDB). Export a backup
-        regularly. For privacy, avoid using shared devices. This app does not
-        sync across devices.
-      </div>
-      <section class="cards">
-        <div class="card">
-          <div class="label">You will receive</div>
-          <div class="value green" id="receiveTotal">৳0</div>
+      <nav class="nav" id="nav">
+        <button data-t="home" class="on">🏠 Home</button
+        ><button data-t="people">👥 People</button
+        ><button data-t="tx">🧾 History</button
+        ><button data-t="report">📊 Report</button>
+      </nav>
+
+      <section class="tab on" id="t-home">
+        <div class="hero">
+          <div class="lbl" id="heroLbl">Net balance</div>
+          <div class="big" id="heroVal">৳0</div>
+          <div class="split">
+            <i id="sp1" style="background: var(--green)"></i
+            ><i id="sp2" style="background: var(--red)"></i>
+          </div>
+          <div class="legend">
+            <span class="g" id="rec">To receive ৳0</span
+            ><span class="r" id="pay">To pay ৳0</span>
+          </div>
         </div>
-        <div class="card">
-          <div class="label">You need to pay</div>
-          <div class="value red" id="payTotal">৳0</div>
-        </div>
-        <div class="card">
-          <div class="label">Total lent</div>
-          <div class="value blue" id="lentTotal">৳0</div>
-        </div>
-        <div class="card">
-          <div class="label">Total borrowed</div>
-          <div class="value amber" id="borrowedTotal">৳0</div>
-        </div>
-      </section>
-      <section class="cards">
-        <div class="card">
-          <div class="label">Total received back</div>
-          <div class="value green" id="returnedTotal">৳0</div>
-        </div>
-        <div class="card">
-          <div class="label">Total paid back</div>
-          <div class="value red" id="paidTotal">৳0</div>
-        </div>
-        <div class="card">
-          <div class="label">Overdue amount</div>
-          <div class="value red" id="overdueTotal">৳0</div>
-        </div>
-        <div class="card">
-          <div class="label">People tracked</div>
-          <div class="value" id="peopleCount">0</div>
+        <div class="stats" id="stats"></div>
+        <div class="two">
+          <div class="panel">
+            <h2>Due soon &amp; overdue</h2>
+            <div id="dues"></div>
+          </div>
+          <div class="panel">
+            <h2>Recent activity</h2>
+            <div id="recent"></div>
+          </div>
         </div>
       </section>
-      <section class="grid">
+
+      <section class="tab" id="t-people">
+        <div class="toolbar">
+          <input id="pq" placeholder="Search name, phone or tag…" /><select
+            id="pf"
+          >
+            <option value="">Everyone</option>
+            <option value="in">Owes me</option>
+            <option value="out">I owe</option>
+            <option value="od">Overdue</option>
+            <option value="ok">Settled</option></select
+          ><button class="pri" id="addP">＋ New profile</button>
+        </div>
+        <div class="grid" id="pgrid"></div>
+      </section>
+
+      <section class="tab" id="t-tx">
         <div class="panel">
-          <div class="panel-head">
-            <h2>Money overview</h2>
-            <span class="muted">Outstanding balance</span>
+          <div class="hd">
+            <h2>Transaction history</h2>
+            <button class="sm" onclick="print()">Print</button>
           </div>
-          <div class="chart-wrap"><canvas id="chart"></canvas></div>
+          <div class="toolbar">
+            <input id="qs" placeholder="Search person, phone or note…" /><select
+              id="qt"
+            >
+              <option value="">All types</option>
+              <option value="lent">Money lent</option>
+              <option value="borrowed">Money borrowed</option>
+              <option value="received">Money received</option>
+              <option value="paid">Money paid</option></select
+            ><select id="qc">
+              <option value="">All categories</option></select
+            ><input id="qf" type="date" style="max-width: 150px" /><input
+              id="qto"
+              type="date"
+              style="max-width: 150px"
+            />
+          </div>
+          <div class="ts">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Person</th>
+                  <th>Type</th>
+                  <th>Amount</th>
+                  <th>Due</th>
+                  <th>Category</th>
+                  <th>Note</th>
+                  <th class="no-print"></th>
+                </tr>
+              </thead>
+              <tbody id="txb"></tbody>
+            </table>
+          </div>
         </div>
+      </section>
+
+      <section class="tab" id="t-report">
         <div class="panel">
-          <div class="panel-head">
-            <h2>People & balances</h2>
-            <button class="small" id="peoplePrint">Print list</button>
+          <div class="hd">
+            <h2>Monthly report</h2>
+            <input id="rm" type="month" style="max-width: 170px" />
           </div>
-          <div class="person-list" id="peopleList">
-            <div class="empty">No people added yet.</div>
+          <div class="stats" id="rep"></div>
+          <div class="row m" style="font-size: 12px">
+            <span class="b">■ New loans</span
+            ><span class="g">■ Repayments</span>
           </div>
+          <div
+            class="row"
+            id="bars"
+            style="
+              gap: 6px;
+              align-items: flex-end;
+              margin-top: 8px;
+              flex-wrap: nowrap;
+            "
+          ></div>
         </div>
       </section>
-      <section class="panel">
-        <div class="panel-head">
-          <h2>Transaction history</h2>
-          <div class="actions no-print">
-            <button class="small" id="printBtn">Print report</button
-            ><button class="small" id="clearFilters">Clear filters</button>
-          </div>
-        </div>
-        <div class="toolbar no-print">
-          <input
-            id="search"
-            placeholder="Search person, phone or note…"
-          /><select id="typeFilter">
-            <option value="">All types</option>
-            <option value="lent">Money lent</option>
-            <option value="borrowed">Money borrowed</option>
-            <option value="received">Money received</option>
-            <option value="paid">Money paid</option></select
-          ><select id="categoryFilter">
-            <option value="">All categories</option>
-            <option>Personal</option>
-            <option>Business</option>
-            <option>Family</option>
-            <option>Emergency</option>
-            <option>Other</option></select
-          ><input id="fromDate" type="date" title="From date" /><input
-            id="toDate"
-            type="date"
-            title="To date"
-          />
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Person</th>
-                <th>Type</th>
-                <th>Amount</th>
-                <th>Due date</th>
-                <th>Category</th>
-                <th>Note</th>
-                <th class="no-print">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="transactions"></tbody>
-          </table>
-        </div>
-      </section>
-      <section class="panel">
-        <div class="panel-head">
-          <h2>Monthly report</h2>
-          <input id="reportMonth" type="month" style="max-width: 180px" />
-        </div>
-        <div class="report-grid" id="monthlyReport"></div>
-        <p
-          class="muted"
-          id="reportNote"
-          style="font-size: 12px; margin-bottom: 0"
-        ></p>
-      </section>
-      <footer>
-        Labba Hisab Kitab · Private local storage · Currency: Bangladeshi Taka
-        (BDT)
-      </footer>
     </main>
 
-    <div class="modal" id="modal">
-      <div class="dialog">
-        <div class="dialog-head">
-          <h2 id="modalTitle">Add transaction</h2>
-          <button id="closeModal">✕</button>
+    <div class="modal" id="txM">
+      <div class="dlg">
+        <div class="hd">
+          <h2 id="txT">Add transaction</h2>
+          <button id="txX">✕</button>
         </div>
-        <form id="transactionForm">
-          <div class="form-grid">
-            <div class="field">
-              <label>Person's name *</label
+        <form id="txF">
+          <div class="fg">
+            <div class="f full">
+              <label>Person *</label
+              ><select id="fp"></select>
+            </div>
+            <div class="f" id="nn">
+              <label>New person's name *</label><input id="fn" maxlength="80" />
+            </div>
+            <div class="f" id="np">
+              <label>Phone</label
               ><input
-                id="person"
-                required
-                maxlength="80"
-                placeholder="e.g. Rahim"
+                id="fph"
+                maxlength="25"
+                inputmode="tel"
+                placeholder="01XXXXXXXXX"
               />
             </div>
-            <div class="field">
-              <label>Phone number</label
-              ><input id="phone" maxlength="25" placeholder="01XXXXXXXXX" />
-            </div>
-            <div class="field">
-              <label>Transaction type *</label
-              ><select id="type">
+            <div class="f">
+              <label>Type *</label
+              ><select id="ft">
                 <option value="lent">I lent money</option>
                 <option value="borrowed">I borrowed money</option>
                 <option value="received">I received money back</option>
                 <option value="paid">I paid money back</option>
               </select>
             </div>
-            <div class="field">
+            <div class="f">
               <label>Amount (BDT) *</label
-              ><input
-                id="amount"
-                type="number"
-                min=".01"
-                step=".01"
-                required
-                placeholder="1000"
-              />
+              ><input id="fa" type="number" min=".01" step=".01" required />
             </div>
-            <div class="field">
-              <label>Transaction date *</label
-              ><input id="date" type="date" required />
+            <div class="f">
+              <label>Date *</label><input id="fd" type="date" required />
             </div>
-            <div class="field">
-              <label>Due date (optional)</label
-              ><input id="dueDate" type="date" />
+            <div class="f">
+              <label>Due date (first due if installments)</label
+              ><input id="fdue" type="date" />
             </div>
-            <div class="field">
+            <div class="f" id="pl">
+              <label>Pay in installments</label>
+              <div class="row" style="flex-wrap: nowrap">
+                <input
+                  id="fn2"
+                  type="number"
+                  min="1"
+                  max="36"
+                  value="1"
+                  style="width: 80px"
+                /><select id="fe">
+                  <option value="7">every week</option>
+                  <option value="15">every 15 days</option>
+                  <option value="M" selected>every month</option>
+                </select>
+              </div>
+            </div>
+            <div class="f">
               <label>Category</label
-              ><select id="category">
-                <option>Personal</option>
-                <option>Business</option>
-                <option>Family</option>
-                <option>Emergency</option>
-                <option>Other</option>
-              </select>
+              ><select id="fc"></select>
             </div>
-            <div class="field full">
+            <div class="f full">
               <label>Note</label
-              ><textarea
-                id="note"
-                rows="2"
-                maxlength="300"
-                placeholder="Reason, reference or details…"
-              ></textarea>
+              ><textarea id="fnote" rows="2" maxlength="300"></textarea>
             </div>
           </div>
-          <p class="muted" style="font-size: 11px">
-            Use “received money back” when someone repays you, and “paid money
-            back” when you repay someone.
-          </p>
-          <div class="dialog-foot">
-            <button type="button" id="cancelBtn">Cancel</button
-            ><button class="primary" type="submit">Save transaction</button>
+          <p class="m" id="fhint" style="font-size: 12px"></p>
+          <div class="foot">
+            <button type="button" id="txC">Cancel</button
+            ><button class="pri">Save</button>
           </div>
         </form>
       </div>
     </div>
-    <div class="modal" id="personModal">
-      <div class="dialog">
-        <div class="dialog-head">
-          <h2 id="personTitle">Person details</h2>
-          <div>
-            <button id="personPrint">Print statement</button>
-            <button id="closePerson">✕</button>
+
+    <div class="modal" id="pfM">
+      <div class="dlg">
+        <div class="hd">
+          <h2 id="pfT">New profile</h2>
+          <button id="pfX">✕</button>
+        </div>
+        <form id="pfF">
+          <div class="row" style="gap: 14px; margin-bottom: 12px">
+            <div id="pfAv"></div>
+            <div>
+              <input type="file" id="pph" accept="image/*" hidden /><button
+                type="button"
+                class="sm"
+                id="pPick"
+              >
+                Add photo
+              </button>
+              <button type="button" class="sm dng" id="pDel">Remove</button>
+            </div>
           </div>
-        </div>
-        <div id="personSummary"></div>
-        <div class="table-scroll" style="margin-top: 14px">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Type</th>
-                <th>Amount</th>
-                <th>Due date</th>
-                <th>Note</th>
-              </tr>
-            </thead>
-            <tbody id="personTransactions"></tbody>
-          </table>
-        </div>
+          <div class="fg">
+            <div class="f">
+              <label>Name *</label><input id="pn" required maxlength="80" />
+            </div>
+            <div class="f">
+              <label>Phone</label
+              ><input id="pphone" maxlength="25" inputmode="tel" />
+            </div>
+            <div class="f">
+              <label>Relation</label
+              ><select id="ptag"></select>
+            </div>
+            <div class="f">
+              <label>Address / identifying note</label
+              ><input
+                id="pnote"
+                maxlength="120"
+                placeholder="e.g. lives near the mosque"
+              />
+            </div>
+          </div>
+          <div class="foot">
+            <button type="button" id="pfC">Cancel</button
+            ><button class="pri">Save profile</button>
+          </div>
+        </form>
       </div>
     </div>
+
+    <div class="modal" id="vwM"><div class="dlg" id="vw"></div></div>
+    <div id="toast"></div>
+
     <script>
-      const DB_NAME = "dhar-hisab-db",
-        STORE = "transactions",
-        DB_VERSION = 1;
-      let db,
-        records = [],
-        editingId = null,
-        currentPerson = "";
-      const $ = (id) => document.getElementById(id),
-        money = (n) =>
-          "৳" +
-          Number(n || 0).toLocaleString("en-BD", { maximumFractionDigits: 2 }),
-        today = () => {
-          const d = new Date();
-          return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
-            .toISOString()
-            .slice(0, 10);
-        },
-        labels = {
+      const DB = "dhar-hisab-db",
+        TAGS = [
+          "Friend",
+          "Family",
+          "Relative",
+          "Colleague",
+          "Neighbour",
+          "Shop",
+          "Other",
+        ],
+        CATS = ["Personal", "Business", "Family", "Emergency", "Other"],
+        L = {
           lent: "Money lent",
           borrowed: "Money borrowed",
           received: "Money received",
           paid: "Money paid",
         };
+      let db,
+        people = [],
+        txs = [],
+        view = [],
+        editTx = null,
+        editP = null,
+        photo = "",
+        curP = null,
+        ODT = 0;
+      const $ = (id) => document.getElementById(id),
+        req = (r) =>
+          new Promise((s, j) => {
+            r.onsuccess = () => s(r.result);
+            r.onerror = () => j(r.error);
+          }),
+        done = (t) =>
+          new Promise((s, j) => {
+            t.oncomplete = s;
+            t.onerror = t.onabort = () => j(t.error);
+          }),
+        st = (n, m = "readonly") => db.transaction(n, m).objectStore(n);
+      const money = (n) =>
+          "৳" +
+          Number(n || 0).toLocaleString("en-BD", { maximumFractionDigits: 2 }),
+        iso = (d) =>
+          new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10),
+        today = () => iso(new Date()),
+        fd = (d) =>
+          d
+            ? new Date(d + "T12:00").toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })
+            : "—";
+      const esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          ),
+        byNew = (a, b) => b.date.localeCompare(a.date) || b.id - a.id,
+        isLoan = (t) => t === "lent" || t === "borrowed";
+      const dd = (d) =>
+        Math.round(
+          (new Date(d + "T12:00") - new Date(today() + "T12:00")) / 864e5,
+        );
+      let tt;
+      function toast(m) {
+        const t = $("toast");
+        t.textContent = m;
+        t.style.display = "block";
+        clearTimeout(tt);
+        tt = setTimeout(() => (t.style.display = "none"), 2600);
+      }
+      const av = (p, c = "") =>
+        p.avatar
+          ? `<img class="av ${c}" src="${p.avatar}" alt="">`
+          : `<div class="av ${c}" style="background:hsl(${(p.id * 67) % 360} 50% 40%)">${esc([...(p.name || "?").trim()][0] || "?").toUpperCase()}</div>`;
+
       function openDB() {
-        return new Promise((resolve, reject) => {
-          const r = indexedDB.open(DB_NAME, DB_VERSION);
+        return new Promise((res, rej) => {
+          const r = indexedDB.open(DB, 2);
           r.onupgradeneeded = () => {
-            const d = r.result;
-            if (!d.objectStoreNames.contains(STORE)) {
-              const s = d.createObjectStore(STORE, {
+            const d = r.result,
+              t = r.transaction;
+            if (!d.objectStoreNames.contains("transactions"))
+              d.createObjectStore("transactions", {
                 keyPath: "id",
                 autoIncrement: true,
-              });
-              s.createIndex("date", "date");
+              }).createIndex("date", "date");
+            if (!d.objectStoreNames.contains("people")) {
+              const ps = d.createObjectStore("people", {
+                  keyPath: "id",
+                  autoIncrement: true,
+                }),
+                ts = t.objectStore("transactions");
+              ts.getAll().onsuccess = (e) => {
+                const rows = e.target.result,
+                  keys = [
+                    ...new Set(
+                      rows.map((x) => (x.person || "").trim().toLowerCase()),
+                    ),
+                  ];
+                keys.forEach((k) => {
+                  const m = rows.filter(
+                      (x) => (x.person || "").trim().toLowerCase() === k,
+                    ),
+                    ph =
+                      m
+                        .map((x) => x.phone)
+                        .filter(Boolean)
+                        .pop() || "";
+                  ps.add({
+                    name: (m[0].person || "Unknown").trim(),
+                    phone: ph,
+                    tag: "",
+                    note: "",
+                    avatar: "",
+                    created: today(),
+                  }).onsuccess = (ev) =>
+                    m.forEach((x) => {
+                      x.personId = ev.target.result;
+                      delete x.person;
+                      delete x.phone;
+                      ts.put(x);
+                    });
+                });
+              };
             }
           };
-          r.onsuccess = () => resolve(r.result);
-          r.onerror = () => reject(r.error);
-        });
-      }
-      function store(mode = "readonly") {
-        return db.transaction(STORE, mode).objectStore(STORE);
-      }
-      function allRecords() {
-        return new Promise((res, rej) => {
-          const r = store().getAll();
           r.onsuccess = () => res(r.result);
           r.onerror = () => rej(r.error);
         });
       }
-      function saveRecord(x) {
-        return new Promise((res, rej) => {
-          const r = store("readwrite").put(x);
-          r.onsuccess = () => res(r.result);
-          r.onerror = () => rej(r.error);
+      async function load() {
+        people = await req(st("people").getAll());
+        txs = await req(st("transactions").getAll());
+      }
+      async function refresh() {
+        await load();
+        render();
+        if ($("vwM").classList.contains("open")) openView(curP);
+      }
+
+      function analyze(items) {
+        const s = { lent: 0, borrowed: 0, received: 0, paid: 0 },
+          loans = [],
+          t = today();
+        items.forEach((x) => (s[x.type] += +x.amount));
+        [
+          ["lent", "received"],
+          ["borrowed", "paid"],
+        ].forEach(([k, pk]) => {
+          let pool = s[pk];
+          items
+            .filter((x) => x.type === k)
+            .sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id)
+            .forEach((l) => {
+              const amt = +l.amount,
+                p = Math.min(amt, pool);
+              pool -= p;
+              let cum = 0,
+                dc = 0,
+                next = null;
+              if (l.plan?.length)
+                l.plan.forEach((x) => {
+                  cum += x.amt;
+                  if (x.due < t) dc += x.amt;
+                  if (!next && cum > p + 0.005)
+                    next = { due: x.due, left: cum - p };
+                });
+              else if (l.dueDate && amt - p > 0.005)
+                next = { due: l.dueDate, left: amt - p };
+              const od =
+                (amt - p > 0.005 &&
+                  next &&
+                  (l.plan?.length
+                    ? Math.max(0, dc - p)
+                    : l.dueDate < t
+                      ? amt - p
+                      : 0)) ||
+                0;
+              loans.push({ ...l, kind: k, paid: p, rem: amt - p, next, od });
+            });
         });
+        return {
+          ...s,
+          loans,
+          net: s.lent - s.received - (s.borrowed - s.paid),
+          od: loans.reduce((z, l) => z + l.od, 0),
+        };
       }
-      function deleteRecord(id) {
-        return new Promise((res, rej) => {
-          const r = store("readwrite").delete(id);
-          r.onsuccess = res;
-          r.onerror = () => rej(r.error);
-        });
-      }
-      function calc(items) {
-        let receive = 0,
-          pay = 0,
-          lent = 0,
-          borrowed = 0,
-          returned = 0,
-          paid = 0;
-        for (const x of items) {
-          let a = +x.amount || 0;
-          if (x.type === "lent") {
-            receive += a;
-            lent += a;
-          } else if (x.type === "borrowed") {
-            pay += a;
-            borrowed += a;
-          } else if (x.type === "received") {
-            receive -= a;
-            returned += a;
-          } else if (x.type === "paid") {
-            pay -= a;
-            paid += a;
-          }
-        }
-        return { receive, pay, lent, borrowed, returned, paid };
-      }
-      function esc(s) {
-        return String(s ?? "").replace(
-          /[&<>"']/g,
-          (c) =>
-            ({
-              "&": "&amp;",
-              "<": "&lt;",
-              ">": "&gt;",
-              '"': "&quot;",
-              "'": "&#39;",
-            })[c],
-        );
-      }
-      function peopleMap() {
-        const m = new Map();
-        records.forEach((r) => {
-          let k = r.person.trim().toLowerCase();
-          if (!m.has(k))
-            m.set(k, { name: r.person, phone: r.phone || "", items: [] });
-          let p = m.get(k);
-          p.items.push(r);
-          if (r.phone) p.phone = r.phone;
-        });
-        return m;
-      }
+
       function render() {
-        let t = calc(records),
-          overdue = records
-            .filter(
-              (r) =>
-                r.dueDate &&
-                r.dueDate < today() &&
-                ((r.type === "lent" &&
-                  calc(
-                    records.filter(
-                      (x) => x.person.toLowerCase() === r.person.toLowerCase(),
-                    ),
-                  ).receive > 0) ||
-                  (r.type === "borrowed" &&
-                    calc(
-                      records.filter(
-                        (x) =>
-                          x.person.toLowerCase() === r.person.toLowerCase(),
-                      ),
-                    ).pay > 0)),
-            )
-            .reduce((s, r) => s + Number(r.amount), 0);
-        $("receiveTotal").textContent = money(Math.max(0, t.receive));
-        $("payTotal").textContent = money(Math.max(0, t.pay));
-        $("lentTotal").textContent = money(t.lent);
-        $("borrowedTotal").textContent = money(t.borrowed);
-        $("returnedTotal").textContent = money(t.returned);
-        $("paidTotal").textContent = money(t.paid);
-        $("overdueTotal").textContent = money(overdue);
-        const people = [...peopleMap().values()]
-          .map((p) => ({ ...p, b: calc(p.items) }))
-          .sort(
-            (a, b) =>
-              Math.abs(b.b.receive - b.b.pay) - Math.abs(a.b.receive - a.b.pay),
-          );
-        $("peopleCount").textContent = people.length;
-        $("peopleList").innerHTML = people.length
-          ? people
-              .map((p) => {
-                let n = p.b.receive - p.b.pay;
-                return `<div class="person"><div><strong>${esc(p.name)}</strong><small>${esc(p.phone || "No phone")} · ${p.items.length} transactions</small></div><div style="text-align:right"><span class="pill ${n < -0.005 ? "owe" : ""}">${Math.abs(n) < 0.005 ? "Settled" : n > 0 ? "Will receive " + money(n) : "Need to pay " + money(-n)}</span><div style="margin-top:5px"><button class="small" data-person="${esc(p.name)}">Details</button></div></div></div>`;
-              })
-              .join("")
-          : '<div class="empty">No people added yet.</div>';
-        renderTransactions();
-        renderMonthly();
-        drawChart(t);
-      }
-      function renderTransactions() {
-        let q = $("search").value.trim().toLowerCase(),
-          f = $("typeFilter").value,
-          c = $("categoryFilter").value,
-          from = $("fromDate").value,
-          to = $("toDate").value;
-        let list = [...records]
-          .sort(
-            (a, b) => b.date.localeCompare(a.date) || (b.id || 0) - (a.id || 0),
-          )
-          .filter(
-            (r) =>
-              (!f || r.type === f) &&
-              (!c || (r.category || "Personal") === c) &&
-              (!from || r.date >= from) &&
-              (!to || r.date <= to) &&
-              (!q ||
-                [r.person, r.phone, r.note]
-                  .join(" ")
-                  .toLowerCase()
-                  .includes(q)),
-          );
-        $("transactions").innerHTML = list.length
-          ? list
-              .map(
-                (r) =>
-                  `<tr><td>${esc(r.date)}</td><td><strong>${esc(r.person)}</strong><br><small class="muted">${esc(r.phone || "")}</small></td><td>${labels[r.type] || r.type}</td><td class="${r.type === "lent" || r.type === "received" ? "green" : "red"}">${money(r.amount)}</td><td>${r.dueDate ? `<span class="${r.dueDate < today() ? "overdue" : ""}">${esc(r.dueDate)}</span>` : "—"}</td><td>${esc(r.category || "Personal")}</td><td>${esc(r.note || "—")}</td><td class="no-print"><button class="small" data-edit="${r.id}">Edit</button> <button class="small danger" data-delete="${r.id}">Delete</button></td></tr>`,
-              )
-              .join("")
-          : '<tr><td colspan="8" class="empty">No matching transactions.</td></tr>';
-      }
-      function renderMonthly() {
-        let m = $("reportMonth").value || today().slice(0, 7),
-          items = records.filter((r) => r.date.startsWith(m)),
-          t = calc(items);
-        $("monthlyReport").innerHTML = [
-          ["Lent", t.lent, "blue"],
-          ["Borrowed", t.borrowed, "amber"],
-          ["Received back", t.returned, "green"],
-          ["Paid back", t.paid, "red"],
-          ["Net outstanding", Math.max(0, t.receive) + Math.max(0, t.pay), ""],
-          ["Transactions", items.length, ""],
+        view = people.map((p) => {
+          const items = txs.filter((t) => t.personId === p.id);
+          return { ...p, items, a: analyze(items) };
+        });
+        const T = view.reduce(
+          (s, p) => {
+            s.rec += Math.max(0, p.a.net);
+            s.pay += Math.max(0, -p.a.net);
+            s.lent += p.a.lent;
+            s.bor += p.a.borrowed;
+            s.got += p.a.received;
+            s.paid += p.a.paid;
+            s.od += p.a.od;
+            return s;
+          },
+          { rec: 0, pay: 0, lent: 0, bor: 0, got: 0, paid: 0, od: 0 },
+        );
+        ODT = T.od;
+        const net = T.rec - T.pay,
+          tot = T.rec + T.pay || 1;
+        $("heroLbl").textContent =
+          net >= 0 ? "Overall, people owe you" : "Overall, you owe";
+        $("heroVal").textContent = money(Math.abs(net));
+        $("heroVal").className = "big " + (net >= 0 ? "g" : "r");
+        $("sp1").style.width = (T.rec / tot) * 100 + "%";
+        $("sp2").style.width = (T.pay / tot) * 100 + "%";
+        $("rec").textContent = "You will receive " + money(T.rec);
+        $("pay").textContent = "You need to pay " + money(T.pay);
+        $("stats").innerHTML = [
+          ["Total lent", T.lent, "b"],
+          ["Total borrowed", T.bor, "a"],
+          ["Received back", T.got, "g"],
+          ["Paid back", T.paid, "r"],
+          ["Overdue", T.od, "r"],
+          ["People", people.length, ""],
         ]
           .map(
             (x) =>
-              `<div class="report-item"><span class="muted">${x[0]}</span><strong class="${x[2]}">${typeof x[1] === "number" && x[0] !== "Transactions" ? money(x[1]) : x[1]}</strong></div>`,
+              `<div class="card"><div class="lbl">${x[0]}</div><div class="val ${x[2]}">${x[0] === "People" ? x[1] : money(x[1])}</div></div>`,
           )
           .join("");
-        $("reportNote").textContent =
-          `Showing ${items.length} transaction(s) recorded in ${m}. Outstanding totals above are based on all-time records.`;
+        const dues = view
+          .flatMap((p) =>
+            p.a.loans
+              .filter((l) => l.rem > 0.005 && l.next)
+              .map((l) => ({ p, l })),
+          )
+          .sort((a, b) => a.l.next.due.localeCompare(b.l.next.due))
+          .slice(0, 7);
+        $("dues").innerHTML =
+          dues
+            .map(({ p, l }) => {
+              const d = dd(l.next.due),
+                c = d < 0 ? "r" : d <= 3 ? "a" : "";
+              return `<div class="li" data-p="${p.id}" style="cursor:pointer">${av(p)}<div><strong>${esc(p.name)}</strong><small>${l.kind === "lent" ? "will pay you" : "you will pay"} · ${fd(l.next.due)}</small></div><div style="text-align:right"><strong class="${l.kind === "lent" ? "g" : "r"}">${money(l.next.left)}</strong><br><span class="chip ${c}">${d < 0 ? -d + "d overdue" : d === 0 ? "Due today" : "in " + d + "d"}</span></div></div>`;
+            })
+            .join("") ||
+          '<div class="empty">No due dates set. Add a due date or installments to see reminders here.</div>';
+        const pm = new Map(people.map((p) => [p.id, p]));
+        $("recent").innerHTML =
+          [...txs]
+            .sort(byNew)
+            .slice(0, 7)
+            .map((t) => {
+              const p = pm.get(t.personId) || { id: 0, name: "Unknown" };
+              return `<div class="li" data-p="${p.id}" style="cursor:pointer">${av(p)}<div><strong>${esc(p.name)}</strong><small>${L[t.type]} · ${fd(t.date)}</small></div><strong class="${t.type === "lent" || t.type === "received" ? "g" : "r"}">${money(t.amount)}</strong></div>`;
+            })
+            .join("") ||
+          '<div class="empty">No transactions yet. Tap “＋ Transaction” to begin.</div>';
+        renderPeople();
+        renderTx();
+        renderReport();
       }
-      function drawChart(t) {
-        let c = $("chart"),
-          ctx = c.getContext("2d"),
-          w = c.clientWidth,
-          h = c.clientHeight,
-          d = window.devicePixelRatio || 1;
-        c.width = w * d;
-        c.height = h * d;
-        ctx.scale(d, d);
-        ctx.clearRect(0, 0, w, h);
-        let vals = [
-            Math.max(0, t.receive),
-            Math.max(0, t.pay),
-            t.returned + t.paid,
-          ],
-          max = Math.max(1, ...vals),
-          cols = ["#55d6a0", "#ff8585", "#82b5ff"],
-          names = ["To receive", "To pay", "Paid back"];
-        ctx.font = "11px system-ui";
-        ctx.textAlign = "center";
-        vals.forEach((v, i) => {
-          let x = (w / 4) * (i + 0.55),
-            bw = Math.min(55, (w / 4) * 0.48),
-            bh = ((h - 45) * v) / max;
-          ctx.fillStyle = getComputedStyle(
-            document.documentElement,
-          ).getPropertyValue("--panel2");
-          ctx.fillRect(x - bw / 2, 8, bw, h - 45);
-          ctx.fillStyle = cols[i];
-          ctx.fillRect(x - bw / 2, h - 37 - bh, bw, bh);
-          ctx.fillStyle = getComputedStyle(
-            document.documentElement,
-          ).getPropertyValue("--muted");
-          ctx.fillText(names[i], x, h - 12);
-          ctx.fillStyle = getComputedStyle(
-            document.documentElement,
-          ).getPropertyValue("--text");
-          ctx.fillText(
-            v >= 100000
-              ? (v / 100000).toFixed(1) + "L"
-              : v >= 1000
-                ? (v / 1000).toFixed(1) + "k"
-                : Math.round(v),
-            x,
-            Math.max(12, h - 42 - bh),
+
+      function renderPeople() {
+        const q = $("pq").value.trim().toLowerCase(),
+          f = $("pf").value;
+        const l = view
+          .filter(
+            (p) =>
+              (!q ||
+                [p.name, p.phone, p.tag, p.note]
+                  .join(" ")
+                  .toLowerCase()
+                  .includes(q)) &&
+              (!f ||
+                (f === "in"
+                  ? p.a.net > 0.005
+                  : f === "out"
+                    ? p.a.net < -0.005
+                    : f === "od"
+                      ? p.a.od > 0.005
+                      : Math.abs(p.a.net) < 0.005)),
+          )
+          .sort((a, b) => Math.abs(b.a.net) - Math.abs(a.a.net));
+        $("pgrid").innerHTML =
+          l
+            .map((p) => {
+              const n = p.a.net,
+                tot = p.a.loans.reduce((s, x) => s + +x.amount, 0),
+                pd = p.a.loans.reduce((s, x) => s + x.paid, 0),
+                pct = tot ? Math.round((pd / tot) * 100) : 0;
+              return `<button class="card pc" data-p="${p.id}"><div class="li" style="border:0;padding:0">${av(p)}<div><strong>${esc(p.name)}</strong><small>${esc(p.phone || "No phone")}${p.tag ? " · " + esc(p.tag) : ""}</small></div></div><div class="row" style="justify-content:space-between;margin:10px 0 7px"><span class="chip ${n > 0.005 ? "g" : n < -0.005 ? "r" : ""}">${n > 0.005 ? "Owes you " + money(n) : n < -0.005 ? "You owe " + money(-n) : "Settled"}</span>${p.a.od > 0.005 ? `<span class="chip r">Overdue ${money(p.a.od)}</span>` : ""}</div><div class="bar"><i style="width:${pct}%"></i></div><small class="m">${pct}% repaid · ${p.items.length} entries</small></button>`;
+            })
+            .join("") ||
+          '<div class="empty" style="grid-column:1/-1">No profiles found. Create one with “＋ New profile”.</div>';
+      }
+
+      function renderTx() {
+        const q = $("qs").value.trim().toLowerCase(),
+          ty = $("qt").value,
+          c = $("qc").value,
+          f = $("qf").value,
+          to = $("qto").value,
+          pm = new Map(people.map((p) => [p.id, p]));
+        const l = [...txs].sort(byNew).filter((t) => {
+          const p = pm.get(t.personId) || { name: "" };
+          return (
+            (!ty || t.type === ty) &&
+            (!c || (t.category || "Personal") === c) &&
+            (!f || t.date >= f) &&
+            (!to || t.date <= to) &&
+            (!q ||
+              [p.name, p.phone, t.note].join(" ").toLowerCase().includes(q))
           );
         });
+        $("txb").innerHTML =
+          l
+            .map((t) => {
+              const p = pm.get(t.personId) || { id: 0, name: "Unknown" };
+              return `<tr><td>${fd(t.date)}</td><td><a href="#" data-p="${p.id}" class="row" style="gap:7px;color:inherit;text-decoration:none">${av(p, "xs")}<strong>${esc(p.name)}</strong></a></td><td>${L[t.type]}${t.plan?.length ? ` <span class="chip">${t.plan.length} inst.</span>` : ""}</td><td class="${t.type === "lent" || t.type === "received" ? "g" : "r"}">${money(t.amount)}</td><td class="${t.dueDate && t.dueDate < today() && isLoan(t.type) ? "r" : ""}">${fd(t.dueDate)}</td><td>${esc(t.category || "Personal")}</td><td>${esc(t.note || "—")}</td><td class="no-print"><button class="sm" data-etx="${t.id}">Edit</button> <button class="sm dng" data-dtx="${t.id}">Delete</button></td></tr>`;
+            })
+            .join("") ||
+          '<tr><td colspan="8" class="empty">No matching transactions.</td></tr>';
       }
-      function openForm(r) {
-        editingId = r?.id ?? null;
-        $("modalTitle").textContent = r
-          ? "Edit transaction"
-          : "Add transaction";
-        $("person").value = r?.person || "";
-        $("phone").value = r?.phone || "";
-        $("type").value = r?.type || "lent";
-        $("amount").value = r?.amount ?? "";
-        $("date").value = r?.date || today();
-        $("dueDate").value = r?.dueDate || "";
-        $("category").value = r?.category || "Personal";
-        $("note").value = r?.note || "";
-        $("modal").classList.add("open");
-        $("person").focus();
-      }
-      function closeForm() {
-        $("modal").classList.remove("open");
-        $("transactionForm").reset();
-        editingId = null;
-      }
-      $("addBtn").onclick = () => openForm();
-      $("closeModal").onclick = $("cancelBtn").onclick = closeForm;
-      $("transactionForm").onsubmit = async (e) => {
-        e.preventDefault();
-        let r = {
-          person: $("person").value.trim(),
-          phone: $("phone").value.trim(),
-          type: $("type").value,
-          amount: Number($("amount").value),
-          date: $("date").value,
-          dueDate: $("dueDate").value,
-          category: $("category").value,
-          note: $("note").value.trim(),
-        };
-        if (!r.person || !Number.isFinite(r.amount) || r.amount <= 0)
-          return alert("Please enter a valid person and amount.");
-        if (editingId !== null) r.id = editingId;
-        try {
-          await saveRecord(r);
-          await refresh();
-          closeForm();
-        } catch (e) {
-          alert("Could not save: " + e.message);
-        }
-      };
-      $("transactions").onclick = async (e) => {
-        let edit = e.target.dataset.edit,
-          del = e.target.dataset.delete;
-        if (edit) {
-          let r = records.find((x) => x.id === Number(edit));
-          if (r) openForm(r);
-        }
-        if (del) {
-          let r = records.find((x) => x.id === Number(del));
-          if (r && confirm(`Delete transaction for ${r.person}?`)) {
-            await deleteRecord(r.id);
-            await refresh();
-          }
-        }
-      };
-      $("peopleList").onclick = (e) => {
-        let name = e.target.dataset.person;
-        if (!name) return;
-        currentPerson = name;
-        let items = records
-            .filter((r) => r.person.toLowerCase() === name.toLowerCase())
-            .sort((a, b) => b.date.localeCompare(a.date)),
-          t = calc(items),
-          net = t.receive - t.pay;
-        $("personTitle").textContent = name;
-        let phone = items.find((x) => x.phone)?.phone || "No phone saved";
-        $("personSummary").innerHTML =
-          `<p class="muted">${esc(phone)}</p><div class="report-grid"><div class="report-item">Outstanding<strong class="${net >= 0 ? "green" : "red"}">${money(Math.abs(net))}</strong></div><div class="report-item">Transactions<strong>${items.length}</strong></div><div class="report-item">Total lent<strong>${money(t.lent)}</strong></div></div>`;
-        $("personTransactions").innerHTML = items
+
+      function renderReport() {
+        const m = $("rm").value || today().slice(0, 7),
+          it = txs.filter((t) => t.date.startsWith(m)),
+          s = { lent: 0, borrowed: 0, received: 0, paid: 0 };
+        it.forEach((t) => (s[t.type] += +t.amount));
+        $("rep").innerHTML = [
+          ["Lent", s.lent, "b"],
+          ["Borrowed", s.borrowed, "a"],
+          ["Received back", s.received, "g"],
+          ["Paid back", s.paid, "r"],
+          ["Cash in − out", s.received + s.borrowed - s.lent - s.paid, ""],
+          ["Entries", it.length, ""],
+        ]
           .map(
-            (r) =>
-              `<tr><td>${esc(r.date)}</td><td>${labels[r.type]}</td><td>${money(r.amount)}</td><td>${esc(r.dueDate || "—")}</td><td>${esc(r.note || "—")}</td></tr>`,
+            (x) =>
+              `<div class="card"><div class="lbl">${x[0]}</div><div class="val ${x[2]}">${x[0] === "Entries" ? x[1] : money(x[1])}</div></div>`,
           )
           .join("");
-        $("personModal").classList.add("open");
-      };
-      $("closePerson").onclick = () =>
-        $("personModal").classList.remove("open");
-      $("personPrint").onclick = () => window.print();
-      $("peoplePrint").onclick = () => window.print();
-      $("printBtn").onclick = () => window.print();
-      ["search", "typeFilter", "categoryFilter", "fromDate", "toDate"].forEach(
-        (id) =>
-          $(id).addEventListener(
-            id === "search" ? "input" : "change",
-            renderTransactions,
-          ),
-      );
-      $("reportMonth").value = today().slice(0, 7);
-      $("reportMonth").onchange = renderMonthly;
-      $("clearFilters").onclick = () => {
-        [
-          "search",
-          "typeFilter",
-          "categoryFilter",
-          "fromDate",
-          "toDate",
-        ].forEach((id) => ($(id).value = ""));
-        renderTransactions();
-      };
-      $("themeBtn").onclick = () => {
-        document.documentElement.classList.toggle("light");
-        localStorage.setItem(
-          "lhk-theme",
-          document.documentElement.classList.contains("light")
-            ? "light"
-            : "dark",
+        const ms = [...Array(6)].map((_, i) => {
+            const d = new Date(m + "-01T12:00");
+            d.setMonth(d.getMonth() - 5 + i);
+            return iso(d).slice(0, 7);
+          }),
+          sm = ms.map((k) => {
+            const z = { lent: 0, borrowed: 0, received: 0, paid: 0 };
+            txs
+              .filter((t) => t.date.startsWith(k))
+              .forEach((t) => (z[t.type] += +t.amount));
+            return z;
+          }),
+          mx = Math.max(
+            1,
+            ...sm.flatMap((z) => [z.lent + z.borrowed, z.received + z.paid]),
+          );
+        $("bars").innerHTML = sm
+          .map(
+            (z, i) =>
+              `<div class="mb"><div class="cols"><i style="height:${((z.lent + z.borrowed) / mx) * 100}%;background:var(--blue)"></i><i style="height:${((z.received + z.paid) / mx) * 100}%;background:var(--green)"></i></div><small class="m">${new Date(ms[i] + "-01T12:00").toLocaleString("en", { month: "short" })}</small></div>`,
+          )
+          .join("");
+      }
+
+      function openView(id) {
+        curP = id;
+        const p = view.find((x) => x.id === id);
+        if (!p) {
+          $("vwM").classList.remove("open");
+          return;
+        }
+        const a = p.a,
+          n = a.net,
+          pays = p.items.filter((x) => !isLoan(x.type)).sort(byNew);
+        $("vw").innerHTML =
+          `<div class="hd"><div class="row" style="gap:14px;flex-wrap:nowrap">${av(p, "lg")}<div><h2 style="font-size:20px;margin:0">${esc(p.name)}</h2><div class="m">${esc(p.phone || "No phone")}${p.tag ? " · " + esc(p.tag) : ""}</div>${p.note ? `<div class="m" style="font-size:12px">${esc(p.note)}</div>` : ""}</div></div><button class="no-print" data-act="close">✕</button></div>
+ <div class="row no-print" style="margin-bottom:12px"><button class="pri sm" data-act="add">＋ Transaction</button><button class="sm" data-act="edit">Edit profile</button>${n > 0.005 && p.phone ? '<button class="sm" data-act="wa">WhatsApp reminder</button><button class="sm" data-act="sms">SMS</button>' : ""}<button class="sm" data-act="print">Print</button><button class="sm dng" data-act="del">Delete</button></div>
+ <div class="stats"><div class="card"><div class="lbl">Balance</div><div class="val ${n > 0.005 ? "g" : n < -0.005 ? "r" : ""}">${n > 0.005 ? money(n) : n < -0.005 ? money(-n) : "Settled"}</div><small class="m">${n > 0.005 ? "will pay you" : n < -0.005 ? "you will pay" : ""}</small></div><div class="card"><div class="lbl">Total lent / borrowed</div><div class="val" style="font-size:16px"><span class="b">${money(a.lent)}</span> / <span class="a">${money(a.borrowed)}</span></div></div><div class="card"><div class="lbl">Overdue</div><div class="val ${a.od > 0.005 ? "r" : ""}">${money(a.od)}</div></div></div>
+ <h2>Loans</h2>${
+   [...a.loans]
+     .sort((x, y) => y.date.localeCompare(x.date))
+     .map((l) => {
+       const ln = l.kind === "lent",
+         pct = Math.round((l.paid / l.amount) * 100);
+       let cum = 0;
+       return `<div class="card" style="margin-bottom:10px"><div class="hd" style="margin-bottom:6px"><div><strong class="${ln ? "g" : "r"}">${ln ? "Lent" : "Borrowed"} ${money(l.amount)}</strong> <span class="m">on ${fd(l.date)}</span>${l.note ? `<div class="m" style="font-size:12px">${esc(l.note)}</div>` : ""}</div><span class="chip ${l.rem < 0.005 ? "g" : l.od > 0 ? "r" : "a"}">${l.rem < 0.005 ? "Settled" : l.od > 0 ? "Overdue" : "Open"}</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="legend"><span>Paid ${money(l.paid)} (${pct}%)</span><span>Left ${money(l.rem)}</span></div>
+  ${
+    l.plan?.length
+      ? `<div class="plan">${l.plan
+          .map((s) => {
+            cum += s.amt;
+            return `<span class="chip ${cum <= l.paid + 0.005 ? "g" : s.due < today() ? "r" : ""}">${cum <= l.paid + 0.005 ? "✓ " : ""}${fd(s.due)} · ${money(s.amt)}</span>`;
+          })
+          .join("")}</div>`
+      : l.dueDate
+        ? `<div class="m" style="font-size:12px;margin-top:6px">Due ${fd(l.dueDate)}</div>`
+        : ""
+  }
+  <div class="row no-print" style="margin-top:9px">${l.rem > 0.005 ? `<button class="sm pri" data-pay="${l.id}">${ln ? "Receive payment" : "Make payment"}</button>` : ""}<button class="sm" data-etx="${l.id}">Edit</button><button class="sm dng" data-dtx="${l.id}">Delete</button></div></div>`;
+     })
+     .join("") || '<div class="empty">No loans yet.</div>'
+ }
+ <h2 style="margin-top:14px">Payment history</h2>${pays.map((x) => `<div class="li"><div class="chip ${x.type === "received" ? "g" : "r"}">${x.type === "received" ? "Received" : "Paid"}</div><div><strong>${money(x.amount)}</strong><small>${fd(x.date)}${x.note ? " · " + esc(x.note) : ""}</small></div><div class="row no-print"><button class="sm" data-etx="${x.id}">Edit</button><button class="sm dng" data-dtx="${x.id}">Delete</button></div></div>`).join("") || '<div class="empty">No payments recorded yet.</div>'}`;
+        $("vwM").classList.add("open");
+      }
+
+      function mkStep(d, e, k) {
+        const x = new Date(d + "T12:00");
+        e === "M"
+          ? x.setMonth(x.getMonth() + k)
+          : x.setDate(x.getDate() + +e * k);
+        return iso(x);
+      }
+      function mkPlan(a, n, first, e) {
+        const c = Math.floor((a * 100) / n) / 100;
+        return Array.from({ length: n }, (_, i) => ({
+          due: mkStep(first, e, i),
+          amt: i < n - 1 ? c : +(a - c * (n - 1)).toFixed(2),
+        }));
+      }
+      function hint() {
+        const t = $("ft").value,
+          n = +$("fn2").value || 1,
+          a = +$("fa").value;
+        $("pl").style.display = isLoan(t) ? "" : "none";
+        $("fhint").textContent = !isLoan(t)
+          ? "Payments are applied to the oldest open loan first, so you can pay on many different dates."
+          : n > 1 && a > 0
+            ? `${n} installments of about ${money(a / n)} — first due ${fd($("fdue").value || mkStep($("fd").value || today(), $("fe").value, 1))}.`
+            : "";
+      }
+      function openTx(r = {}) {
+        editTx = r.id ?? null;
+        $("txT").textContent =
+          editTx != null ? "Edit transaction" : "Add transaction";
+        $("fp").innerHTML =
+          '<option value="new">＋ New person…</option>' +
+          [...people]
+            .sort((a, b) => a.name.localeCompare(b.name))
+            .map(
+              (p) =>
+                `<option value="${p.id}">${esc(p.name)}${p.phone ? " · " + esc(p.phone) : ""}${p.tag ? " (" + esc(p.tag) + ")" : ""}</option>`,
+            )
+            .join("");
+        $("fp").value =
+          r.personId ??
+          (curP && $("vwM").classList.contains("open")
+            ? curP
+            : (people[0]?.id ?? "new"));
+        if (!$("fp").value) $("fp").value = "new";
+        $("fn").value = "";
+        $("fph").value = "";
+        $("ft").value = r.type || "lent";
+        $("fa").value = r.amount ?? "";
+        $("fd").value = r.date || today();
+        $("fdue").value = r.plan?.length ? r.plan[0].due : r.dueDate || "";
+        $("fn2").value = r.plan?.length || 1;
+        $("fc").value = r.category || "Personal";
+        $("fnote").value = r.note || "";
+        pSel();
+        hint();
+        $("txM").classList.add("open");
+      }
+      function pSel() {
+        const nw = $("fp").value === "new";
+        $("nn").style.display = $("np").style.display = nw ? "" : "none";
+      }
+      async function saveTx(e) {
+        e.preventDefault();
+        let pid = $("fp").value;
+        if (pid === "new") {
+          const name = $("fn").value.trim();
+          if (!name) return toast("Enter the new person's name");
+          pid = await req(
+            st("people", "readwrite").add({
+              name,
+              phone: $("fph").value.trim(),
+              tag: "",
+              note: "",
+              avatar: "",
+              created: today(),
+            }),
+          );
+        } else pid = +pid;
+        const amount = +$("fa").value,
+          date = $("fd").value,
+          type = $("ft").value,
+          due = $("fdue").value,
+          n = +$("fn2").value || 1;
+        if (!(amount > 0) || !date)
+          return toast("Enter a valid amount and date");
+        const r = {
+          personId: pid,
+          type,
+          amount,
+          date,
+          dueDate: due,
+          category: $("fc").value,
+          note: $("fnote").value.trim(),
+        };
+        if (isLoan(type) && n > 1) {
+          r.plan = mkPlan(
+            amount,
+            n,
+            due || mkStep(date, $("fe").value, 1),
+            $("fe").value,
+          );
+          r.dueDate = r.plan[0].due;
+        }
+        if (editTx != null) r.id = editTx;
+        await req(st("transactions", "readwrite").put(r));
+        $("txM").classList.remove("open");
+        await refresh();
+        toast("Saved");
+      }
+      async function delTx(id) {
+        if (!confirm("Delete this transaction?")) return;
+        await req(st("transactions", "readwrite").delete(id));
+        await refresh();
+        toast("Deleted");
+      }
+
+      function openPf(p) {
+        editP = p || null;
+        photo = p?.avatar || "";
+        $("pfT").textContent = p ? "Edit profile" : "New profile";
+        $("pn").value = p?.name || "";
+        $("pphone").value = p?.phone || "";
+        $("ptag").value = p?.tag || "";
+        $("pnote").value = p?.note || "";
+        pfAv();
+        $("pfM").classList.add("open");
+        $("pn").focus();
+      }
+      function pfAv() {
+        $("pfAv").innerHTML = av(
+          { id: editP?.id || 7, name: $("pn").value || "?", avatar: photo },
+          "lg",
         );
-        drawChart(calc(records));
+      }
+      function readPhoto(f) {
+        return new Promise((s) => {
+          const im = new Image(),
+            u = URL.createObjectURL(f);
+          im.onload = () => {
+            const c = document.createElement("canvas");
+            c.width = c.height = 128;
+            const m = Math.min(im.width, im.height);
+            c.getContext("2d").drawImage(
+              im,
+              (im.width - m) / 2,
+              (im.height - m) / 2,
+              m,
+              m,
+              0,
+              0,
+              128,
+              128,
+            );
+            URL.revokeObjectURL(u);
+            s(c.toDataURL("image/jpeg", 0.8));
+          };
+          im.src = u;
+        });
+      }
+      async function savePf(e) {
+        e.preventDefault();
+        const o = {
+          ...(editP || { created: today() }),
+          name: $("pn").value.trim(),
+          phone: $("pphone").value.trim(),
+          tag: $("ptag").value,
+          note: $("pnote").value.trim(),
+          avatar: photo,
+        };
+        if (!o.name) return;
+        const id = await req(st("people", "readwrite").put(o));
+        $("pfM").classList.remove("open");
+        await load();
+        render();
+        openView(id);
+        toast("Profile saved");
+      }
+      async function delPerson(id) {
+        const p = people.find((x) => x.id === id);
+        if (
+          !confirm(
+            `Delete ${p.name} and all their transactions? This cannot be undone.`,
+          )
+        )
+          return;
+        const t = db.transaction(["people", "transactions"], "readwrite");
+        t.objectStore("people").delete(id);
+        txs
+          .filter((x) => x.personId === id)
+          .forEach((x) => t.objectStore("transactions").delete(x.id));
+        await done(t);
+        $("vwM").classList.remove("open");
+        await refresh();
+        toast("Profile deleted");
+      }
+      function remind(p, ch) {
+        const msg = `Assalamu alaikum ${p.name}, a gentle reminder about the ${money(p.a.net)} balance${p.a.od > 0.005 ? ` (${money(p.a.od)} is overdue)` : ""}. Please pay when convenient. Thank you!`;
+        let ph = p.phone.replace(/\D/g, "");
+        if (ph.startsWith("0")) ph = "88" + ph;
+        ch === "wa"
+          ? window.open(
+              `https://wa.me/${ph}?text=${encodeURIComponent(msg)}`,
+              "_blank",
+            )
+          : (location.href = `sms:${p.phone}?body=${encodeURIComponent(msg)}`);
+      }
+
+      function dl(name, blob) {
+        const u = URL.createObjectURL(blob),
+          a = document.createElement("a");
+        a.href = u;
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(u);
+      }
+      async function restore(d) {
+        const ti = d.transactions,
+          pi = d.people || [],
+          cl = (r) => ({
+            ...(pi.length && r.id ? { id: r.id } : {}),
+            type: r.type,
+            amount: +r.amount,
+            date: r.date,
+            dueDate: String(r.dueDate || ""),
+            category: String(r.category || "Personal"),
+            note: String(r.note || ""),
+            ...(Array.isArray(r.plan) && r.plan.length
+              ? {
+                  plan: r.plan.map((s) => ({
+                    due: String(s.due),
+                    amt: +s.amt,
+                  })),
+                }
+              : {}),
+          });
+        const t = db.transaction(["people", "transactions"], "readwrite"),
+          ps = t.objectStore("people"),
+          ts = t.objectStore("transactions"),
+          fin = done(t);
+        ps.clear();
+        ts.clear();
+        if (pi.length) {
+          pi.forEach((p) => ps.put(p));
+          ti.forEach((r) => ts.put({ ...cl(r), personId: r.personId }));
+        } else {
+          const keys = [
+              ...new Set(ti.map((r) => r.person.trim().toLowerCase())),
+            ],
+            map = new Map();
+          let i = 0;
+          const next = () => {
+            if (i >= keys.length) {
+              ti.forEach((r) =>
+                ts.add({
+                  ...cl(r),
+                  personId: map.get(r.person.trim().toLowerCase()),
+                }),
+              );
+              return;
+            }
+            const m = ti.filter(
+              (r) => r.person.trim().toLowerCase() === keys[i],
+            );
+            ps.add({
+              name: m[0].person.trim(),
+              phone: String(
+                m
+                  .map((r) => r.phone)
+                  .filter(Boolean)
+                  .pop() || "",
+              ),
+              tag: "",
+              note: "",
+              avatar: "",
+              created: today(),
+            }).onsuccess = (e) => {
+              map.set(keys[i], e.target.result);
+              i++;
+              next();
+            };
+          };
+          next();
+        }
+        await fin;
+      }
+
+      document.addEventListener("click", async (e) => {
+        const b = e.target.closest("button,a,[data-p],[data-etx],[data-dtx]");
+        if (!b) return;
+        const D = b.dataset;
+        if (b.tagName === "A" && D.p) e.preventDefault();
+        if (D.t) {
+          document
+            .querySelectorAll(".tab")
+            .forEach((x) => x.classList.toggle("on", x.id === "t-" + D.t));
+          document
+            .querySelectorAll("#nav button")
+            .forEach((x) => x.classList.toggle("on", x === b));
+          return;
+        }
+        if (D.etx) {
+          const r = txs.find((x) => x.id === +D.etx);
+          if (r) openTx(r);
+          return;
+        }
+        if (D.dtx) {
+          delTx(+D.dtx);
+          return;
+        }
+        if (D.pay) {
+          const l = view
+            .find((p) => p.id === curP)
+            .a.loans.find((x) => x.id === +D.pay);
+          openTx({
+            personId: curP,
+            type: l.kind === "lent" ? "received" : "paid",
+            amount: l.next ? l.next.left : l.rem,
+          });
+          return;
+        }
+        if (D.act) {
+          const p = view.find((x) => x.id === curP),
+            a = D.act;
+          if (a === "close") $("vwM").classList.remove("open");
+          if (a === "add") openTx({ personId: curP });
+          if (a === "edit") openPf(people.find((x) => x.id === curP));
+          if (a === "wa" || a === "sms") remind(p, a);
+          if (a === "print") {
+            document.body.classList.add("pp");
+            print();
+          }
+          if (a === "del") delPerson(curP);
+          return;
+        }
+        if (D.p && D.p !== "0") {
+          openView(+D.p);
+        }
+      });
+      window.onafterprint = () => document.body.classList.remove("pp");
+      document.querySelectorAll(".modal").forEach((m) =>
+        m.addEventListener("click", (e) => {
+          if (e.target === m) m.classList.remove("open");
+        }),
+      );
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape")
+          document
+            .querySelectorAll(".modal.open")
+            .forEach((m) => m.classList.remove("open"));
+      });
+      $("addBtn").onclick = () => openTx();
+      $("addP").onclick = () => openPf();
+      $("txX").onclick = $("txC").onclick = () =>
+        $("txM").classList.remove("open");
+      $("pfX").onclick = $("pfC").onclick = () =>
+        $("pfM").classList.remove("open");
+      $("txF").onsubmit = saveTx;
+      $("pfF").onsubmit = savePf;
+      $("fp").onchange = pSel;
+      ["ft", "fa", "fn2", "fe", "fdue", "fd"].forEach((i) =>
+        $(i).addEventListener("input", hint),
+      );
+      $("pPick").onclick = () => $("pph").click();
+      $("pph").onchange = async (e) => {
+        if (e.target.files[0]) {
+          photo = await readPhoto(e.target.files[0]);
+          pfAv();
+        }
       };
-      if (localStorage.getItem("lhk-theme") === "light")
-        document.documentElement.classList.add("light");
-      $("backupBtn").onclick = () => {
-        let blob = new Blob(
+      $("pDel").onclick = () => {
+        photo = "";
+        pfAv();
+      };
+      $("pn").oninput = () => {
+        if (!photo) pfAv();
+      };
+      $("ptag").innerHTML =
+        '<option value="">—</option>' +
+        TAGS.map((t) => `<option>${t}</option>`).join("");
+      $("fc").innerHTML = CATS.map((t) => `<option>${t}</option>`).join("");
+      $("qc").innerHTML += CATS.map((t) => `<option>${t}</option>`).join("");
+      $("pq").oninput = $("pf").onchange = renderPeople;
+      ["qs", "qt", "qc", "qf", "qto"].forEach((i) =>
+        $(i).addEventListener(i === "qs" ? "input" : "change", renderTx),
+      );
+      $("rm").value = today().slice(0, 7);
+      $("rm").onchange = renderReport;
+      $("themeBtn").onclick = () => {
+        const l = document.documentElement.classList.toggle("light");
+        try {
+          localStorage.setItem("lhk-theme", l ? "light" : "dark");
+        } catch {}
+      };
+      try {
+        if (localStorage.getItem("lhk-theme") === "light")
+          document.documentElement.classList.add("light");
+      } catch {}
+      $("backupBtn").onclick = () =>
+        dl(
+          "labba-hisab-backup-" + today() + ".json",
+          new Blob(
             [
               JSON.stringify(
                 {
                   app: "Labba Hisab Kitab",
-                  version: 2,
+                  version: 3,
                   exportedAt: new Date().toISOString(),
                   currency: "BDT",
-                  transactions: records,
+                  people,
+                  transactions: txs,
                 },
                 null,
                 2,
@@ -1129,15 +1669,10 @@
             ],
             { type: "application/json" },
           ),
-          url = URL.createObjectURL(blob),
-          a = document.createElement("a");
-        a.href = url;
-        a.download = "labba-hisab-backup-" + today() + ".json";
-        a.click();
-        URL.revokeObjectURL(url);
-      };
+        );
       $("csvBtn").onclick = () => {
-        let rows = [
+        const pm = new Map(people.map((p) => [p.id, p])),
+          rows = [
             [
               "Date",
               "Person",
@@ -1145,97 +1680,86 @@
               "Type",
               "Amount BDT",
               "Due date",
+              "Installments",
               "Category",
               "Note",
             ],
-            ...records.map((r) => [
-              r.date,
-              r.person,
-              r.phone || "",
-              labels[r.type] || r.type,
-              r.amount,
-              r.dueDate || "",
-              r.category || "Personal",
-              r.note || "",
-            ]),
-          ],
-          csv = rows
-            .map((row) =>
-              row
-                .map((v) => '"' + String(v ?? "").replace(/"/g, '""') + '"')
-                .join(","),
-            )
-            .join("\r\n"),
-          blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }),
-          url = URL.createObjectURL(blob),
-          a = document.createElement("a");
-        a.href = url;
-        a.download = "labba-hisab-" + today() + ".csv";
-        a.click();
-        URL.revokeObjectURL(url);
+            ...[...txs].sort(byNew).map((r) => {
+              const p = pm.get(r.personId) || {};
+              return [
+                r.date,
+                p.name || "",
+                p.phone || "",
+                L[r.type],
+                r.amount,
+                r.dueDate || "",
+                r.plan?.length || "",
+                r.category || "",
+                r.note || "",
+              ];
+            }),
+          ];
+        dl(
+          "labba-hisab-" + today() + ".csv",
+          new Blob(
+            [
+              "\ufeff" +
+                rows
+                  .map((x) =>
+                    x
+                      .map(
+                        (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"',
+                      )
+                      .join(","),
+                  )
+                  .join("\r\n"),
+            ],
+            { type: "text/csv;charset=utf-8" },
+          ),
+        );
       };
       $("importBtn").onclick = () => $("fileInput").click();
       $("fileInput").onchange = async (e) => {
-        let f = e.target.files[0];
+        const f = e.target.files[0];
         if (!f) return;
         try {
-          let d = JSON.parse(await f.text());
+          const d = JSON.parse(await f.text());
           if (!Array.isArray(d.transactions))
             throw Error("Invalid backup file");
-          let valid = d.transactions.every(
-            (r) =>
-              r &&
-              typeof r.person === "string" &&
-              ["lent", "borrowed", "received", "paid"].includes(r.type) &&
-              Number(r.amount) > 0 &&
-              Number.isFinite(Number(r.amount)) &&
-              typeof r.date === "string",
-          );
-          if (!valid) throw Error("Backup has invalid transactions");
+          const pi = d.people || [],
+            ids = new Set(pi.map((p) => p.id)),
+            ok = d.transactions.every(
+              (r) =>
+                r &&
+                ["lent", "borrowed", "received", "paid"].includes(r.type) &&
+                Number(r.amount) > 0 &&
+                typeof r.date === "string" &&
+                (pi.length
+                  ? ids.has(r.personId)
+                  : typeof r.person === "string"),
+            );
+          if (!ok) throw Error("Backup has invalid transactions");
           if (
             !confirm(
-              `Replace current records with ${d.transactions.length} backup records? Export a backup first if needed.`,
+              `Replace current data with ${pi.length || "auto-created"} profiles and ${d.transactions.length} transactions? Make a backup first if needed.`,
             )
           )
             return;
-          await new Promise((resolve, reject) => {
-            let t = db.transaction(STORE, "readwrite"),
-              s = t.objectStore(STORE);
-            s.clear();
-            d.transactions.forEach((r) =>
-              s.add({
-                person: r.person,
-                phone: String(r.phone || ""),
-                type: r.type,
-                amount: Number(r.amount),
-                date: r.date,
-                dueDate: String(r.dueDate || ""),
-                category: String(r.category || "Personal"),
-                note: String(r.note || ""),
-              }),
-            );
-            t.oncomplete = resolve;
-            t.onerror = () => reject(t.error);
-            t.onabort = () => reject(t.error);
-          });
+          await restore(d);
           await refresh();
-          alert("Backup restored successfully");
+          toast("Backup restored");
         } catch (err) {
           alert("Restore failed: " + err.message);
         } finally {
           $("fileInput").value = "";
         }
       };
-      async function refresh() {
-        records = await allRecords();
-        render();
-      }
-      window.addEventListener("resize", () => drawChart(calc(records)));
       (async () => {
         try {
           if (!("indexedDB" in window)) throw Error("IndexedDB is unavailable");
           db = await openDB();
           await refresh();
+          if (ODT > 0) toast(money(ODT) + " is overdue — check Home");
         } catch (e) {
           alert("Database error: " + e.message);
         }
